@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090b16">
+  <title>VoiceX AI — Expressive Text to Speech</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="glow glow-one"></div><div class="glow glow-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">V</span><span>VoiceX <b>AI</b></span></a>
+    <span class="powered">POWERED BY ELEVENLABS</span>
+  </header>
+  <main class="wrap">
+    <section class="hero">
+      <div class="eyebrow"><span class="pulse"></span> AI VOICE STUDIO</div>
+      <h1>Give your words<br><span>a voice.</span></h1>
+      <p class="sub">Turn text into expressive, natural-sounding speech.</p>
+    </section>
+
+    <section class="studio card">
+      <div class="section-head"><div><span class="step">01</span><h2>Your script</h2></div><span class="hint">Up to 5,000 characters</span></div>
+      <textarea id="script" maxlength="5000" placeholder="Narrator: The night was quiet...&#10;Female: Did you hear that?&#10;Male: Stay close to me."></textarea>
+      <div class="editor-foot"><span id="charCount">0 / 5,000</span><span class="hint">Tip: use Narrator:, Female:, or Male: labels to organize characters.</span></div>
+
+      <div class="section-head settings-title"><div><span class="step">02</span><h2>Voice settings</h2></div></div>
+      <div class="settings-grid">
+        <label>Voice<select id="voice"><option value="">Loading voices…</option></select></label>
+        <label>Model<select id="model"><option value="eleven_multilingual_v2">Multilingual v2</option><option value="eleven_v3">Eleven v3 (expressive)</option></select></label>
+      </div>
+      <div class="sliders">
+        <label><span>Stability <b id="stabilityVal">45%</b></span><input id="stability" type="range" min="0" max="1" step="0.05" value="0.45"></label>
+        <label><span>Similarity <b id="similarityVal">80%</b></span><input id="similarity" type="range" min="0" max="1" step="0.05" value="0.8"></label>
+        <label><span>Style <b id="styleVal">20%</b></span><input id="style" type="range" min="0" max="1" step="0.05" value="0.2"></label>
+      </div>
+      <div class="notice"><b>Character labels:</b> This starter version generates one selected voice per script. Labels help structure your story, but automatic multi-voice switching and emotion understanding are not yet enabled.</div>
+      <button id="generate" class="primary"><span>Generate voice</span><span>↗</span></button>
+      <p id="status" class="status" role="status">Ready when you are.</p>
+      <div id="playerWrap" class="player hidden"><audio id="player" controls></audio><a id="download" class="download" download="voicex-ai.mp3">Download MP3 ↓</a></div>
+    </section>
+    <footer>VoiceX AI <span>•</span> Create something that speaks.</footer>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
