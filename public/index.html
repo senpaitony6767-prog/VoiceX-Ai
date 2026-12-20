@@ -21,15 +21,35 @@
     </section>
 
     <section class="studio card">
-      <div class="section-head"><div><span class="step">01</span><h2>Your script</h2></div><span class="hint">Up to 5,000 characters</span></div>
-      <textarea id="script" maxlength="5000" placeholder="Narrator: The night was quiet...&#10;Female: Did you hear that?&#10;Male: Stay close to me."></textarea>
-      <div class="editor-foot"><span id="charCount">0 / 5,000</span><span class="hint">Tip: use Narrator:, Female:, or Male: labels to organize characters.</span></div>
+      <div class="section-head"><div><span class="step">01</span><h2>Your script</h2></div><span class="hint">Up to 900,000 characters (processed in chunks)</span></div>
+      <textarea id="script" maxlength="900000" placeholder="Narrator: The night was quiet...&#10;Female: Did you hear that?&#10;Male: Stay close to me."></textarea>
+      <div class="editor-foot"><span id="charCount">0 / 900,000</span><span class="hint">Long scripts are split into smaller requests. Very long generations may take time and use many credits.</span></div>
 
       <div class="section-head settings-title"><div><span class="step">02</span><h2>Voice settings</h2></div></div>
       <div class="settings-grid">
         <label>Voice<select id="voice"><option value="">Loading voices…</option></select></label>
-        <label>Model<select id="model"><option value="eleven_multilingual_v2">Multilingual v2</option><option value="eleven_v3">Eleven v3 (expressive)</option></select></label>
+        <label>Model<select id="model"><option value="eleven_multilingual_v2">Multilingual v2</option><option value="eleven_v3">Eleven v3 (expressive)</option><option value="eleven_v4">Eleven v4 (expressive)</option></select></label>
       </div>
+      <div class="section-head settings-title"><div><span class="step">03</span><h2>Custom voice style</h2></div></div>
+      <div class="settings-grid style-grid">
+        <label>Emotion / delivery preset
+          <select id="stylePreset">
+            <option value="">No preset</option>
+            <option value="cheerfully">Happy</option>
+            <option value="angrily">Angry</option>
+            <option value="sadly">Sad</option>
+            <option value="whispering">Whisper / ASMR</option>
+            <option value="excitedly">Excited</option>
+            <option value="calmly">Calm</option>
+            <option value="sarcastically">Sarcastic</option>
+            <option value="curiously">Curious</option>
+          </select>
+        </label>
+        <label>Write your own style
+          <input id="customStyle" type="text" maxlength="120" placeholder="e.g. deep cinematic narrator, slow and dramatic">
+        </label>
+      </div>
+      <p class="style-help">For custom delivery directions, choose Eleven v3 or v4. The selected direction is added as an ElevenLabs audio tag.</p>
       <div class="sliders">
         <label><span>Stability <b id="stabilityVal">45%</b></span><input id="stability" type="range" min="0" max="1" step="0.05" value="0.45"></label>
         <label><span>Similarity <b id="similarityVal">80%</b></span><input id="similarity" type="range" min="0" max="1" step="0.05" value="0.8"></label>

@@ -7,7 +7,7 @@ const player = document.getElementById("player");
 const download = document.getElementById("download");
 
 scriptBox.addEventListener("input", () => {
-  document.getElementById("charCount").textContent = `${scriptBox.value.length.toLocaleString()} / 5,000`;
+  document.getElementById("charCount").textContent = `${scriptBox.value.length.toLocaleString()} / 900,000`;
 });
 
 for (const id of ["stability", "similarity", "style"]) {
@@ -43,7 +43,7 @@ generateBtn.addEventListener("click", async () => {
 
   generateBtn.disabled = true;
   generateBtn.querySelector("span").textContent = "Generating…";
-  statusText.textContent = "Creating your audio. Please wait.";
+  statusText.textContent = text.length > 4500 ? "Long script detected. Generating audio in smaller chunks; this may take a while and use many credits." : "Creating your audio. Please wait.";
   playerWrap.classList.add("hidden");
 
   try {
@@ -56,7 +56,9 @@ generateBtn.addEventListener("click", async () => {
         modelId: document.getElementById("model").value,
         stability: Number(document.getElementById("stability").value),
         similarity: Number(document.getElementById("similarity").value),
-        style: Number(document.getElementById("style").value)
+        style: Number(document.getElementById("style").value),
+        stylePreset: document.getElementById("stylePreset").value,
+        customStyle: document.getElementById("customStyle").value.trim()
       })
     });
     if (!response.ok) {
